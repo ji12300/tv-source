@@ -1,0 +1,144 @@
+{
+  "updated_at": "2026-12-18 17:08:17 +08",
+  "changed": true,
+  "liuliu": {
+    "ok": true,
+    "sites": 234,
+    "lives": 3,
+    "absolutized": 303,
+    "changed": false,
+    "note": ""
+  },
+  "sources": [
+    {
+      "name": "摸鱼",
+      "url": "https://6800.kstore.vip/fish.json",
+      "status": "ok",
+      "sites": 101,
+      "lives": 1,
+      "sec": 0.34,
+      "jar_kb": 2928,
+      "jar_sec": 0.94,
+      "jar_zip": true,
+      "md5": "ok"
+    },
+    {
+      "name": "盒子迷·饭太硬",
+      "url": "https://xn--i8sz35d1yr.top/%E9%A5%AD%E5%A4%AA%E7%A1%AC/",
+      "status": "ok",
+      "sites": 50,
+      "lives": 6,
+      "sec": 1.09,
+      "jar_kb": 850,
+      "jar_sec": 0.55,
+      "jar_zip": true,
+      "md5": "ok",
+      "redirected": true
+    },
+    {
+      "name": "盒子迷·王小二",
+      "url": "https://盒子迷.top/王小二/",
+      "status": "ok",
+      "sites": 79,
+      "lives": 1,
+      "sec": 0.97,
+      "jar_kb": 1084,
+      "jar_sec": 0.42,
+      "jar_zip": true,
+      "md5": "ok"
+    },
+    {
+      "name": "盒子迷·肥猫",
+      "url": "https://盒子迷.top/肥猫/",
+      "status": "ok",
+      "sites": 49,
+      "lives": 1,
+      "sec": 0.88,
+      "jar_kb": 839,
+      "jar_sec": 0.36,
+      "jar_zip": true,
+      "md5": "ok"
+    },
+    {
+      "name": "盒子迷·禁止贩卖",
+      "url": "https://盒子迷.top/禁止贩卖",
+      "status": "ok",
+      "sites": 29,
+      "lives": 5,
+      "sec": 0.86,
+      "jar_kb": 2312,
+      "jar_sec": 1.16,
+      "jar_zip": true,
+      "md5": "ok"
+    },
+    {
+      "name": "小马",
+      "url": "https://szyyds.cn/tv/x.json",
+      "status": "ok",
+      "sites": 62,
+      "lives": 10,
+      "sec": 0.52,
+      "jar_kb": 949,
+      "jar_sec": 2.67,
+      "jar_zip": true,
+      "md5": "ok"
+    },
+    {
+      "name": "刺桐娱乐",
+      "url": "https://www.cttv.vip/ys/json/ctys.json",
+      "status": "ok",
+      "sites": 126,
+      "lives": 1,
+      "sec": 0.88,
+      "jar_kb": 1634,
+      "jar_sec": 29.29,
+      "jar_zip": true
+    },
+    {
+      "name": "六六",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/ji12300/tv-source/main/sources/liuliu.json",
+      "status": "ok",
+      "sites": 234,
+      "lives": 3,
+      "sec": 2.56,
+      "jar_kb": 670,
+      "jar_sec": 2.02,
+      "jar_zip": true,
+      "md5": "ok"
+    },
+    {
+      "name": "宝盒",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/guot55/yg/main/pg/bh.json",
+      "status": "ok",
+      "sites": 77,
+      "lives": 1,
+      "sec": 1.72,
+      "jar_kb": 855,
+      "jar_sec": 6.06,
+      "jar_zip": true
+    },
+    {
+      "name": "L佬",
+      "url": "https://android.lushunming.qzz.io/json/index.json",
+      "status": "ok",
+      "sites": 45,
+      "lives": 4,
+      "sec": 1.74,
+      "jar_kb": 492,
+      "jar_sec": 3.44,
+      "jar_zip": true,
+      "md5": "ok"
+    },
+    {
+      "name": "动漫",
+      "url": "https://www.yingm.cc/dm/dm.json",
+      "status": "ok",
+      "sites": 27,
+      "lives": 0,
+      "sec": 1.18,
+      "jar_kb": 678,
+      "jar_sec": 0.73,
+      "jar_zip": true
+    }
+  ]
+}

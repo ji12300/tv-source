@@ -1,0 +1,50 @@
+name: Sync TV sources
+
+on:
+  schedule:
+    - cron: "30 0,12 * * *"   # 每天 08:30 / 20:30（北京时间）各跑一次
+  workflow_dispatch:          # 也可以手动点 Run workflow 触发
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-sources
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Sync sources
+        run: python scripts/sync_sources.py
+
+      - name: Commit and push
+        run: |
+          git config user.name "tv-sync-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add index.json index-lite.json sources/liuliu.json status.json
+          if git diff --cached --quiet; then
+            echo "无变化，不提交"
+          else
+            git commit -m "auto: 同步源配置 $(date -u '+%Y-%m-%d %H:%M UTC')"
+            git push
+          fi
+
+      - name: Summary
+        run: |
+          python - <<'EOF'
+          import json
+          d = json.load(open("status.json", encoding="utf-8"))
+          print(f"更新时间: {d['updated_at']}  有改动: {d['changed']}")
+          for s in d["sources"]:
+              print(f"{s['name']:<14} {s['status']:<12} {s.get('sites','')}站 {s.get('lives','')}播 {s.get('note','')}")
+          EOF
