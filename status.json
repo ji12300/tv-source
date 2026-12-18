@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18 17:11:36 +08",
+  "updated_at": "2026-12-18 17:14:56 +08",
   "changed": false,
   "liuliu": {
     "ok": true,
@@ -16,19 +16,23 @@
       "status": "ok",
       "sites": 101,
       "lives": 1,
-      "sec": 0.61,
+      "sec": 0.4,
       "jar_kb": 2928,
-      "jar_sec": 3.03,
+      "jar_sec": 4.2,
       "jar_zip": true,
       "md5": "ok"
     },
     {
       "name": "盒子迷·饭太硬",
       "url": "https://盒子迷.top/饭太硬/",
-      "status": "jar_unreachable",
+      "status": "ok",
       "sites": 50,
       "lives": 6,
-      "sec": 0.48
+      "sec": 0.57,
+      "jar_kb": 850,
+      "jar_sec": 1.88,
+      "jar_zip": true,
+      "md5": "ok"
     },
     {
       "name": "盒子迷·王小二",
@@ -36,9 +40,9 @@
       "status": "ok",
       "sites": 79,
       "lives": 1,
-      "sec": 0.19,
+      "sec": 0.42,
       "jar_kb": 1084,
-      "jar_sec": 3.72,
+      "jar_sec": 2.59,
       "jar_zip": true,
       "md5": "ok"
     },
@@ -48,23 +52,19 @@
       "status": "ok",
       "sites": 49,
       "lives": 1,
-      "sec": 0.15,
+      "sec": 0.42,
       "jar_kb": 839,
-      "jar_sec": 1.07,
+      "jar_sec": 0.8,
       "jar_zip": true,
       "md5": "ok"
     },
     {
       "name": "盒子迷·禁止贩卖",
       "url": "https://盒子迷.top/禁止贩卖",
-      "status": "ok",
+      "status": "jar_unreachable",
       "sites": 29,
       "lives": 5,
-      "sec": 0.13,
-      "jar_kb": 2312,
-      "jar_sec": 3.3,
-      "jar_zip": true,
-      "md5": "ok"
+      "sec": 0.35
     },
     {
       "name": "小马",
@@ -72,9 +72,9 @@
       "status": "ok",
       "sites": 62,
       "lives": 10,
-      "sec": 2.12,
+      "sec": 1.27,
       "jar_kb": 949,
-      "jar_sec": 11.88,
+      "jar_sec": 2.14,
       "jar_zip": true,
       "md5": "ok"
     },
@@ -84,8 +84,8 @@
       "status": "ok",
       "sites": 126,
       "lives": 1,
-      "sec": 3.24,
-      "jar_kb": 432,
+      "sec": 16.79,
+      "jar_kb": 128,
       "jar_sec": 35.0,
       "jar_zip": true
     },
@@ -95,9 +95,9 @@
       "status": "ok",
       "sites": 234,
       "lives": 3,
-      "sec": 0.23,
+      "sec": 0.17,
       "jar_kb": 670,
-      "jar_sec": 0.43,
+      "jar_sec": 0.22,
       "jar_zip": true,
       "md5": "ok"
     },
@@ -107,9 +107,9 @@
       "status": "ok",
       "sites": 77,
       "lives": 1,
-      "sec": 0.1,
+      "sec": 0.15,
       "jar_kb": 855,
-      "jar_sec": 0.59,
+      "jar_sec": 0.61,
       "jar_zip": true
     },
     {
@@ -118,9 +118,9 @@
       "status": "ok",
       "sites": 45,
       "lives": 4,
-      "sec": 1.02,
+      "sec": 1.95,
       "jar_kb": 492,
-      "jar_sec": 1.16,
+      "jar_sec": 3.93,
       "jar_zip": true,
       "md5": "ok"
     },
@@ -130,9 +130,9 @@
       "status": "ok",
       "sites": 27,
       "lives": 0,
-      "sec": 2.04,
+      "sec": 2.73,
       "jar_kb": 678,
-      "jar_sec": 0.88,
+      "jar_sec": 0.8,
       "jar_zip": true
     }
   ]
