@@ -1,0 +1,28 @@
+{
+  "urls": [
+    {
+      "name": "摸鱼",
+      "url": "https://6800.kstore.vip/fish.json"
+    },
+    {
+      "name": "盒子迷·饭太硬",
+      "url": "https://盒子迷.top/饭太硬/"
+    },
+    {
+      "name": "盒子迷·王小二",
+      "url": "https://盒子迷.top/王小二/"
+    },
+    {
+      "name": "盒子迷·肥猫",
+      "url": "https://盒子迷.top/肥猫/"
+    },
+    {
+      "name": "盒子迷·禁止贩卖",
+      "url": "https://盒子迷.top/禁止贩卖"
+    },
+    {
+      "name": "小马",
+      "url": "https://szyyds.cn/tv/x.json"
+    }
+  ]
+}
