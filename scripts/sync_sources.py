@@ -249,6 +249,9 @@ def main():
         json.dump(out, f, ensure_ascii=False, indent=2); f.write("\n")
 
     ok = sum(1 for x in report if x["status"] in ("ok", "multi"))
+    # 是否需要提交 status.json：有配置改动，或出现异常源
+    dirty = changed or ok < len(report)
+    print(f"SYNC_DIRTY {1 if dirty else 0}")
     print(f"[sync] {ok}/{len(report)} sources ok | changed={changed} | liuliu={ll}")
     for x in report:
         print("  -", x["name"], x["status"], x.get("sites", ""), x.get("lives", ""), x.get("note", ""))
