@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-18 17:08:17 +08",
-  "changed": true,
+  "updated_at": "2026-12-18 17:11:36 +08",
+  "changed": false,
   "liuliu": {
     "ok": true,
     "sites": 234,
@@ -16,24 +16,19 @@
       "status": "ok",
       "sites": 101,
       "lives": 1,
-      "sec": 0.34,
+      "sec": 0.61,
       "jar_kb": 2928,
-      "jar_sec": 0.94,
+      "jar_sec": 3.03,
       "jar_zip": true,
       "md5": "ok"
     },
     {
       "name": "盒子迷·饭太硬",
-      "url": "https://xn--i8sz35d1yr.top/%E9%A5%AD%E5%A4%AA%E7%A1%AC/",
-      "status": "ok",
+      "url": "https://盒子迷.top/饭太硬/",
+      "status": "jar_unreachable",
       "sites": 50,
       "lives": 6,
-      "sec": 1.09,
-      "jar_kb": 850,
-      "jar_sec": 0.55,
-      "jar_zip": true,
-      "md5": "ok",
-      "redirected": true
+      "sec": 0.48
     },
     {
       "name": "盒子迷·王小二",
@@ -41,9 +36,9 @@
       "status": "ok",
       "sites": 79,
       "lives": 1,
-      "sec": 0.97,
+      "sec": 0.19,
       "jar_kb": 1084,
-      "jar_sec": 0.42,
+      "jar_sec": 3.72,
       "jar_zip": true,
       "md5": "ok"
     },
@@ -53,9 +48,9 @@
       "status": "ok",
       "sites": 49,
       "lives": 1,
-      "sec": 0.88,
+      "sec": 0.15,
       "jar_kb": 839,
-      "jar_sec": 0.36,
+      "jar_sec": 1.07,
       "jar_zip": true,
       "md5": "ok"
     },
@@ -65,9 +60,9 @@
       "status": "ok",
       "sites": 29,
       "lives": 5,
-      "sec": 0.86,
+      "sec": 0.13,
       "jar_kb": 2312,
-      "jar_sec": 1.16,
+      "jar_sec": 3.3,
       "jar_zip": true,
       "md5": "ok"
     },
@@ -77,9 +72,9 @@
       "status": "ok",
       "sites": 62,
       "lives": 10,
-      "sec": 0.52,
+      "sec": 2.12,
       "jar_kb": 949,
-      "jar_sec": 2.67,
+      "jar_sec": 11.88,
       "jar_zip": true,
       "md5": "ok"
     },
@@ -89,9 +84,9 @@
       "status": "ok",
       "sites": 126,
       "lives": 1,
-      "sec": 0.88,
-      "jar_kb": 1634,
-      "jar_sec": 29.29,
+      "sec": 3.24,
+      "jar_kb": 432,
+      "jar_sec": 35.0,
       "jar_zip": true
     },
     {
@@ -100,9 +95,9 @@
       "status": "ok",
       "sites": 234,
       "lives": 3,
-      "sec": 2.56,
+      "sec": 0.23,
       "jar_kb": 670,
-      "jar_sec": 2.02,
+      "jar_sec": 0.43,
       "jar_zip": true,
       "md5": "ok"
     },
@@ -112,9 +107,9 @@
       "status": "ok",
       "sites": 77,
       "lives": 1,
-      "sec": 1.72,
+      "sec": 0.1,
       "jar_kb": 855,
-      "jar_sec": 6.06,
+      "jar_sec": 0.59,
       "jar_zip": true
     },
     {
@@ -123,9 +118,9 @@
       "status": "ok",
       "sites": 45,
       "lives": 4,
-      "sec": 1.74,
+      "sec": 1.02,
       "jar_kb": 492,
-      "jar_sec": 3.44,
+      "jar_sec": 1.16,
       "jar_zip": true,
       "md5": "ok"
     },
@@ -135,9 +130,9 @@
       "status": "ok",
       "sites": 27,
       "lives": 0,
-      "sec": 1.18,
+      "sec": 2.04,
       "jar_kb": 678,
-      "jar_sec": 0.73,
+      "jar_sec": 0.88,
       "jar_zip": true
     }
   ]
