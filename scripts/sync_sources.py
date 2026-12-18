@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
 """影视仓源自动巡检与自愈
 - 逐个请求 index.json 里的源，解析站点/直播数
-- 302/301 永久跳转 -> 自动把 index.json 里的地址改成最终地址（如盒子迷加斜杠）
-- 校验 spider 的 jar 是否可下载、md5 是否匹配
+- 301/302 永久跳转 -> 自动把 index.json / index-lite.json 的地址改成最终地址（如盒子迷加斜杠）
+- 校验 spider 的 jar（信息性：下载耗时/大小/是否完整/md5）
 - 六六（相对路径源）-> 从上游 raw.liucn.cc 重新生成绝对化快照 sources/liuliu.json
-- 输出 status.json 供查看；有变化才改文件（无变化不会产生提交）
-仅用标准库 + 系统 curl，可直接在 GitHub Actions 运行。
+- 输出 status.json；仅当配置有变化或源异常（配置抓不到/解析失败/md5 不符/站点骤降）才标记 dirty
+仅用标准库 + 系统 curl，可在 GitHub Actions 与本地直接运行。
 """
 import json, re, os, sys, subprocess, hashlib, tempfile, datetime, urllib.parse
 
@@ -16,6 +16,8 @@ LITE = os.path.join(ROOT, "index-lite.json")
 STATUS = os.path.join(ROOT, "status.json")
 LL_UPSTREAM = "https://raw.liucn.cc/box/m.json"
 LL_OUT = os.path.join(ROOT, "sources", "liuliu.json")
+
+OK_STATUS = ("ok", "multi")
 
 
 def idna_url(u):
@@ -40,8 +42,7 @@ def norm_url(u):
             h = h.encode("ascii").decode("idna")
     except Exception:
         pass
-    path = urllib.parse.unquote(p.path)
-    return urllib.parse.urlunsplit((p.scheme.lower(), h.lower(), path, p.query, ""))
+    return urllib.parse.urlunsplit((p.scheme.lower(), h.lower(), urllib.parse.unquote(p.path), p.query, ""))
 
 
 def curl_body(url, timeout=25, tries=3):
@@ -78,10 +79,12 @@ def clean_json(t):
     return re.sub(r"[\x00-\x1f]", "", t)
 
 
-def curl_download_md5(url, timeout=35):
+def curl_jar(url, timeout=40):
+    """下载 jar，返回 http/size/expected/complete/zip/md5/sec，失败返回 None"""
     tmp = tempfile.mktemp(suffix=".jar")
     cmd = ["curl", "-sS", "-m", str(timeout), "-A", UA, "-g", "-L", "--max-redirs", "5",
-           "-o", tmp, "-w", "%{http_code} %{size_download} %{time_total}", idna_url(url)]
+           "-D", tmp + ".h", "-o", tmp,
+           "-w", "%{http_code} %{size_download} %{time_total}", idna_url(url)]
     r = subprocess.run(cmd, capture_output=True)
     try:
         m = re.search(r"(\d+)\s+(\d+)\s+([\d.]+)", r.stdout.decode("utf-8", "ignore"))
@@ -89,15 +92,20 @@ def curl_download_md5(url, timeout=35):
             return None
         code, size, sec = int(m.group(1)), int(m.group(2)), float(m.group(3))
         b = open(tmp, "rb").read()
-        os.remove(tmp)
-        return {"http": code, "size": size, "sec": sec,
-                "zip": b[:2] == b"PK", "md5": hashlib.md5(b).hexdigest().upper()}
+        hdr = open(tmp + ".h", "r", encoding="iso-8859-1", errors="ignore").read()
+        cl = re.findall(r"(?i)content-length:\s*(\d+)", hdr)
+        expected = int(cl[-1]) if cl else size
+        return {"http": code, "size": size, "expected": expected, "sec": sec,
+                "zip": b[:2] == b"PK", "md5": hashlib.md5(b).hexdigest().upper(),
+                "complete": size >= expected and size > 0}
     except Exception:
-        try:
-            os.remove(tmp)
-        except OSError:
-            pass
         return None
+    finally:
+        for p in (tmp, tmp + ".h"):
+            try:
+                os.remove(p)
+            except OSError:
+                pass
 
 
 def absolutize(d, base):
@@ -131,21 +139,13 @@ def sync_liuliu():
         return {"ok": False, "note": f"上游解析失败 {str(e)[:40]}"}
     base = "https://raw.liucn.cc/box/"
     sp = (d.get("spider") or "").strip()
-    md5 = ""
-    if ";md5;" in sp:
-        md5 = sp.split(";md5;")[1].strip()
+    md5 = sp.split(";md5;")[1].split(";")[0].strip() if ";md5;" in sp else ""
+    jar = sp.split(";")[0]
     if not md5:
-        jar = sp.split(";")[0]
-        if jar.startswith("./"):
-            jar = jar[2:]
-        info = curl_download_md5(base + jar)
+        info = curl_jar(base + (jar[2:] if jar.startswith("./") else jar))
         md5 = info["md5"].lower() if info else ""
     d, n = absolutize(d, base)
-    jar = sp.split(";")[0]
-    if jar.startswith("http"):
-        d["spider"] = sp
-    else:
-        d["spider"] = f"{base}{jar[2:] if jar.startswith('./') else jar};md5;{md5}"
+    d["spider"] = sp if jar.startswith("http") else f"{base}{jar[2:] if jar.startswith('./') else jar};md5;{md5}"
     txt = json.dumps(d, ensure_ascii=False, indent=1)
     old = open(LL_OUT, encoding="utf-8").read() if os.path.exists(LL_OUT) else ""
     changed = txt != old
@@ -174,10 +174,11 @@ def main():
         item = {"name": name, "url": url, "status": "ok"}
         try:
             code, raw, eff, sec = curl_body(url, 25, 3)
-            if code == 200 and raw:
-                txt = raw.decode("utf-8", "ignore")
+            if code != 200 or not raw:
+                item["status"] = f"http_{code}"
+            else:
                 try:
-                    d = json.loads(clean_json(txt))
+                    d = json.loads(clean_json(raw.decode("utf-8", "ignore")))
                 except Exception:
                     d = None
                 if d is None:
@@ -192,33 +193,39 @@ def main():
                     if sp.startswith("http"):
                         jar = sp.split(";")[0]
                         want = sp.split(";md5;")[1].split(";")[0].strip().upper() if ";md5;" in sp else ""
-                        ji = curl_download_md5(jar, 35)
+                        ji = curl_jar(jar, 40)
                         if ji:
                             item["jar_kb"] = round(ji["size"] / 1024)
                             item["jar_sec"] = round(ji["sec"], 2)
-                            item["jar_zip"] = ji["zip"]
-                            if want:
+                            item["jar_complete"] = ji["complete"]
+                            if want and ji["complete"]:
                                 item["md5"] = "ok" if ji["md5"] == want else "mismatch"
-                                if ji["md5"] != want:
-                                    item["status"] = "md5_mismatch"
-                            if ji["http"] != 200 or not ji["zip"]:
-                                item["status"] = "jar_bad"
+                            if ji["http"] != 200:
+                                item["jar_state"] = f"http_{ji['http']}"
+                            elif not ji["zip"]:
+                                item["jar_state"] = "not_zip"
+                            elif not ji["complete"]:
+                                item["jar_state"] = "partial"
+                            elif want and ji["md5"] != want:
+                                item["jar_state"] = "md5_mismatch"
+                                item["status"] = "md5_mismatch"
+                            else:
+                                item["jar_state"] = "ok"
                         else:
-                            item["status"] = "jar_unreachable"
+                            # GitHub runner 在境外，部分国内 CDN 会超时；仅记录，不判异常
+                            item["jar_state"] = "unreachable"
                     else:
                         item["status"] = "relative_spider"
-                    if prev.get(name, {}).get("sites"):
-                        old = prev[name]["sites"]
-                        if len(items) < old * 0.6:
-                            item["note"] = f"站点数骤降 {old}→{len(items)}"
-                # 301/302 自愈：永久跳转的最终地址与配置不一致 -> 采用最终地址
-                if eff and eff.startswith("http") and norm_url(eff) != norm_url(url) and item["status"] in ("ok", "relative_spider"):
-                    e["url"] = eff
-                    item["url"] = eff
-                    item["redirected"] = True
-                    changed = True
-            else:
-                item["status"] = f"http_{code}"
+                    if prev.get(name, {}).get("sites") and len(items) < prev[name]["sites"] * 0.6:
+                        item["note"] = f"站点数骤降 {prev[name]['sites']}→{len(items)}"
+                        item["status"] = "sites_drop"
+                    # 301/302 自愈：真实跳转后的最终地址与配置不一致 -> 采用最终地址
+                    if eff and eff.startswith("http") and norm_url(eff) != norm_url(url) \
+                            and item["status"] in ("ok", "relative_spider", "sites_drop"):
+                        e["url"] = eff
+                        item["url"] = eff
+                        item["redirected"] = True
+                        changed = True
         except Exception as ex:
             item["status"] = "error"
             item["error"] = str(ex)[:120]
@@ -243,18 +250,18 @@ def main():
         changed = True
 
     bj = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8)))
+    ok = sum(1 for x in report if x["status"] in OK_STATUS)
+    dirty = changed or ok < len(report) or not ll.get("ok")
     out = {"updated_at": bj.strftime("%Y-%m-%d %H:%M:%S +08"), "changed": changed,
            "liuliu": ll, "sources": report}
     with open(STATUS, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=2); f.write("\n")
 
-    ok = sum(1 for x in report if x["status"] in ("ok", "multi"))
-    # 是否需要提交 status.json：有配置改动，或出现异常源
-    dirty = changed or ok < len(report)
     print(f"SYNC_DIRTY {1 if dirty else 0}")
     print(f"[sync] {ok}/{len(report)} sources ok | changed={changed} | liuliu={ll}")
     for x in report:
-        print("  -", x["name"], x["status"], x.get("sites", ""), x.get("lives", ""), x.get("note", ""))
+        print("  -", x["name"], x["status"], x.get("sites", ""), x.get("lives", ""),
+              x.get("jar_state", ""), x.get("note", ""))
     return 0
 
 
