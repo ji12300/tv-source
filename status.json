@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18 17:14:56 +08",
+  "updated_at": "2026-12-21 14:06:22 +08",
   "changed": false,
   "liuliu": {
     "ok": true,
@@ -16,11 +16,12 @@
       "status": "ok",
       "sites": 101,
       "lives": 1,
-      "sec": 0.4,
+      "sec": 0.5,
       "jar_kb": 2928,
-      "jar_sec": 4.2,
-      "jar_zip": true,
-      "md5": "ok"
+      "jar_sec": 3.82,
+      "jar_complete": true,
+      "md5": "ok",
+      "jar_state": "ok"
     },
     {
       "name": "盒子迷·饭太硬",
@@ -28,11 +29,12 @@
       "status": "ok",
       "sites": 50,
       "lives": 6,
-      "sec": 0.57,
+      "sec": 1.1,
       "jar_kb": 850,
-      "jar_sec": 1.88,
-      "jar_zip": true,
-      "md5": "ok"
+      "jar_sec": 2.52,
+      "jar_complete": true,
+      "md5": "ok",
+      "jar_state": "ok"
     },
     {
       "name": "盒子迷·王小二",
@@ -40,11 +42,8 @@
       "status": "ok",
       "sites": 79,
       "lives": 1,
-      "sec": 0.42,
-      "jar_kb": 1084,
-      "jar_sec": 2.59,
-      "jar_zip": true,
-      "md5": "ok"
+      "sec": 0.8,
+      "jar_state": "unreachable"
     },
     {
       "name": "盒子迷·肥猫",
@@ -52,19 +51,25 @@
       "status": "ok",
       "sites": 49,
       "lives": 1,
-      "sec": 0.42,
+      "sec": 0.54,
       "jar_kb": 839,
-      "jar_sec": 0.8,
-      "jar_zip": true,
-      "md5": "ok"
+      "jar_sec": 0.85,
+      "jar_complete": true,
+      "md5": "ok",
+      "jar_state": "ok"
     },
     {
       "name": "盒子迷·禁止贩卖",
       "url": "https://盒子迷.top/禁止贩卖",
-      "status": "jar_unreachable",
+      "status": "ok",
       "sites": 29,
       "lives": 5,
-      "sec": 0.35
+      "sec": 0.61,
+      "jar_kb": 2312,
+      "jar_sec": 5.96,
+      "jar_complete": true,
+      "md5": "ok",
+      "jar_state": "ok"
     },
     {
       "name": "小马",
@@ -72,22 +77,24 @@
       "status": "ok",
       "sites": 62,
       "lives": 10,
-      "sec": 1.27,
+      "sec": 1.44,
       "jar_kb": 949,
-      "jar_sec": 2.14,
-      "jar_zip": true,
-      "md5": "ok"
+      "jar_sec": 4.16,
+      "jar_complete": true,
+      "md5": "ok",
+      "jar_state": "ok"
     },
     {
       "name": "刺桐娱乐",
       "url": "https://www.cttv.vip/ys/json/ctys.json",
       "status": "ok",
-      "sites": 126,
+      "sites": 155,
       "lives": 1,
-      "sec": 16.79,
-      "jar_kb": 128,
-      "jar_sec": 35.0,
-      "jar_zip": true
+      "sec": 1.94,
+      "jar_kb": 1634,
+      "jar_sec": 6.57,
+      "jar_complete": true,
+      "jar_state": "ok"
     },
     {
       "name": "六六",
@@ -97,9 +104,10 @@
       "lives": 3,
       "sec": 0.17,
       "jar_kb": 670,
-      "jar_sec": 0.22,
-      "jar_zip": true,
-      "md5": "ok"
+      "jar_sec": 0.43,
+      "jar_complete": true,
+      "md5": "ok",
+      "jar_state": "ok"
     },
     {
       "name": "宝盒",
@@ -107,10 +115,11 @@
       "status": "ok",
       "sites": 77,
       "lives": 1,
-      "sec": 0.15,
+      "sec": 0.11,
       "jar_kb": 855,
-      "jar_sec": 0.61,
-      "jar_zip": true
+      "jar_sec": 0.28,
+      "jar_complete": true,
+      "jar_state": "ok"
     },
     {
       "name": "L佬",
@@ -118,11 +127,12 @@
       "status": "ok",
       "sites": 45,
       "lives": 4,
-      "sec": 1.95,
-      "jar_kb": 492,
-      "jar_sec": 3.93,
-      "jar_zip": true,
-      "md5": "ok"
+      "sec": 2.63,
+      "jar_kb": 494,
+      "jar_sec": 3.94,
+      "jar_complete": true,
+      "md5": "ok",
+      "jar_state": "ok"
     },
     {
       "name": "动漫",
@@ -130,10 +140,11 @@
       "status": "ok",
       "sites": 27,
       "lives": 0,
-      "sec": 2.73,
+      "sec": 0.95,
       "jar_kb": 678,
-      "jar_sec": 0.8,
-      "jar_zip": true
+      "jar_sec": 0.72,
+      "jar_complete": true,
+      "jar_state": "ok"
     }
   ]
 }
