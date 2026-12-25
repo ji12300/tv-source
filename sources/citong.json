@@ -1,6 +1,6 @@
 {
  "wallpaper": "https://www.cttv.vip/tp-api/api.php",
- "spider": "https://jsd.onmicrosoft.cn/gh/ji12300/tv-source@main/sources/jars/ctyl-f74dee97.txt;md5;f74dee97ad9dc06b150f96081b08654b",
+ "spider": "https://www.cttv.vip/ys/jar/ctyl.jar",
  "lives": [
   {
    "name": "live",
