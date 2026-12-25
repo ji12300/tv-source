@@ -15,9 +15,36 @@ IDX = os.path.join(ROOT, "index.json")
 LITE = os.path.join(ROOT, "index-lite.json")
 STATUS = os.path.join(ROOT, "status.json")
 LL_UPSTREAM = "https://raw.liucn.cc/box/m.json"
-LL_OUT = os.path.join(ROOT, "sources", "liuliu.json")
+LL_OUT = os.path.join(ROOT, "sources", "liuliu-v2.json")
+BH_UPSTREAM = "https://fastly.jsdelivr.net/gh/guot55/yg@main/pg/bh.json"
+BH_OUT = os.path.join(ROOT, "sources", "baohe.json")
+XM_UPSTREAM = "https://szyyds.cn/tv/x.json"
+XM_OUT = os.path.join(ROOT, "sources", "xiaoma.json")
+
+# jsDelivr 托管（.txt 后缀：jsDelivr 对 .jar 返回 403）
+JSD = "https://fastly.jsdelivr.net/gh/ji12300/tv-source@main"
+HOST_JARS = {
+    "fty": ("sources/jars/fty-3d161697.txt", "3d161697458ecbcd2651a749db761ba1"),
+    "vox": ("sources/jars/vox-a94b59e1.txt", "a94b59e118b0c15945abe22c7a9e34bf"),
+    "xm": ("sources/jars/xm-4ce29ce2.txt", "4ce29ce27eeff6a73a230dd92d98ba0c"),
+}
 
 OK_STATUS = ("ok", "multi")
+
+
+def host_spider(sp, key):
+    """把 spider 换成 jsDelivr 托管的同字节 jar；上游 jar 换版本时回退上游地址"""
+    sp = (sp or "").strip()
+    host_path, host_md5 = HOST_JARS[key]
+    host_url = f"{JSD}/{host_path};md5;{host_md5}"
+    cur_md5 = sp.split(";md5;")[1].split(";")[0].strip().lower() if ";md5;" in sp else ""
+    if cur_md5 and cur_md5 != host_md5:
+        return sp, False
+    if not cur_md5:
+        info = curl_jar(sp.split(";")[0], 40)
+        if not info or info["md5"].lower() != host_md5:
+            return sp, False
+    return host_url, True
 
 
 def idna_url(u):
@@ -29,7 +56,7 @@ def idna_url(u):
         pass
     port = f":{p.port}" if p.port else ""
     return urllib.parse.urlunsplit((p.scheme, h + port,
-                                    urllib.parse.quote(p.path, safe="/%:"),
+                                    urllib.parse.quote(p.path, safe="/%:@"),
                                     urllib.parse.quote(p.query, safe="=&%:/"), ""))
 
 
@@ -146,6 +173,7 @@ def sync_liuliu():
         md5 = info["md5"].lower() if info else ""
     d, n = absolutize(d, base)
     d["spider"] = sp if jar.startswith("http") else f"{base}{jar[2:] if jar.startswith('./') else jar};md5;{md5}"
+    d["spider"], hosted = host_spider(d["spider"], "fty")
     txt = json.dumps(d, ensure_ascii=False, indent=1)
     old = open(LL_OUT, encoding="utf-8").read() if os.path.exists(LL_OUT) else ""
     changed = txt != old
@@ -154,7 +182,28 @@ def sync_liuliu():
         with open(LL_OUT, "w", encoding="utf-8") as f:
             f.write(txt)
     return {"ok": True, "sites": len(d.get("sites") or []), "lives": len(d.get("lives") or []),
-            "absolutized": n, "changed": changed, "note": ""}
+            "absolutized": n, "changed": changed, "hosted": hosted, "note": ""}
+
+
+def sync_hosted(upstream, out_path, jar_key):
+    """宝盒 / 小马：抓上游配置 -> 把 spider 换成 jsDelivr 托管 jar -> 写托管快照"""
+    code, raw, eff, sec = curl_body(upstream, 30, 3)
+    if code != 200 or not raw:
+        return {"ok": False, "note": f"上游不可达 http={code}"}
+    try:
+        d = json.loads(clean_json(raw.decode("utf-8", "ignore")))
+    except Exception as e:
+        return {"ok": False, "note": f"上游解析失败 {str(e)[:40]}"}
+    d["spider"], hosted = host_spider(d.get("spider"), jar_key)
+    txt = json.dumps(d, ensure_ascii=False, indent=1)
+    old = open(out_path, encoding="utf-8").read() if os.path.exists(out_path) else ""
+    changed = txt != old
+    if changed:
+        os.makedirs(os.path.dirname(out_path), exist_ok=True)
+        with open(out_path, "w", encoding="utf-8") as f:
+            f.write(txt)
+    return {"ok": True, "sites": len(d.get("sites") or []), "lives": len(d.get("lives") or []),
+            "changed": changed, "hosted": hosted, "note": ""}
 
 
 def main():
@@ -244,20 +293,23 @@ def main():
     if changed:
         with open(IDX, "w", encoding="utf-8") as f:
             json.dump(idx, f, ensure_ascii=False, indent=2); f.write("\n")
-        # 镜像一份 index-v2.json：jsDelivr 对 branch 文件有 12h 缓存，换新文件名可立即生效
-        V2 = os.path.join(ROOT, "index-v2.json")
-        with open(V2, "w", encoding="utf-8") as f:
-            json.dump(idx, f, ensure_ascii=False, indent=2); f.write("\n")
+        # 镜像：jsDelivr 对 branch 文件有 12h 缓存，换新文件名可立即生效
+        for fn in ("index-v2.json", "index-v3.json"):
+            with open(os.path.join(ROOT, fn), "w", encoding="utf-8") as f:
+                json.dump(idx, f, ensure_ascii=False, indent=2); f.write("\n")
 
     ll = sync_liuliu()
-    if ll.get("changed"):
+    bh = sync_hosted(BH_UPSTREAM, BH_OUT, "vox")
+    xm = sync_hosted(XM_UPSTREAM, XM_OUT, "xm")
+    if ll.get("changed") or bh.get("changed") or xm.get("changed"):
         changed = True
 
     bj = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8)))
     ok = sum(1 for x in report if x["status"] in OK_STATUS)
-    dirty = changed or ok < len(report) or not ll.get("ok")
+    dirty = (changed or ok < len(report) or not ll.get("ok")
+             or not bh.get("ok") or not xm.get("ok"))
     out = {"updated_at": bj.strftime("%Y-%m-%d %H:%M:%S +08"), "changed": changed,
-           "liuliu": ll, "sources": report}
+           "liuliu": ll, "baohe": bh, "xiaoma": xm, "sources": report}
     with open(STATUS, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=2); f.write("\n")
 
