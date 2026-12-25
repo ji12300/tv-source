@@ -22,7 +22,7 @@
     },
     {
       "name": "小马",
-      "url": "https://szyyds.cn/tv/x.json"
+      "url": "https://fastly.jsdelivr.net/gh/ji12300/tv-source@main/sources/xiaoma.json"
     },
     {
       "name": "刺桐娱乐",
@@ -30,11 +30,11 @@
     },
     {
       "name": "六六",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/ji12300/tv-source/main/sources/liuliu.json"
+      "url": "https://fastly.jsdelivr.net/gh/ji12300/tv-source@main/sources/liuliu-v2.json"
     },
     {
       "name": "宝盒",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/guot55/yg/main/pg/bh.json"
+      "url": "https://fastly.jsdelivr.net/gh/ji12300/tv-source@main/sources/baohe.json"
     },
     {
       "name": "L佬",
