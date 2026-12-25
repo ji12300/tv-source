@@ -31,7 +31,6 @@ HOST_JARS = {
     "fty": ("sources/jars/fty-3d161697.txt", "3d161697458ecbcd2651a749db761ba1"),
     "vox": ("sources/jars/vox-a94b59e1.txt", "a94b59e118b0c15945abe22c7a9e34bf"),
     "xm": ("sources/jars/xm-4ce29ce2.txt", "4ce29ce27eeff6a73a230dd92d98ba0c"),
-    "ct": ("sources/jars/ctyl-f74dee97.txt", "f74dee97ad9dc06b150f96081b08654b"),
     "lao": ("sources/jars/lao-d030218b.txt", "d030218be9ddb9541ba61e05858a702e"),
 }
 
@@ -41,6 +40,8 @@ OK_STATUS = ("ok", "multi")
 def host_spider(sp, key):
     """把 spider 换成 jsDelivr 托管的同字节 jar；上游 jar 换版本时回退上游地址"""
     sp = (sp or "").strip()
+    if not key:
+        return sp, False
     host_path, host_md5 = HOST_JARS[key]
     host_url = f"{JSD}/{host_path};md5;{host_md5}"
     cur_md5 = sp.split(";md5;")[1].split(";")[0].strip().lower() if ";md5;" in sp else ""
@@ -307,7 +308,7 @@ def main():
     ll = sync_liuliu()
     bh = sync_hosted(BH_UPSTREAM, BH_OUT, "vox")
     xm = sync_hosted(XM_UPSTREAM, XM_OUT, "xm")
-    ct = sync_hosted(CT_UPSTREAM, CT_OUT, "ct")
+    ct = sync_hosted(CT_UPSTREAM, CT_OUT, None)  # 1.67MB > jsd.onmicrosoft.cn 的 1MB 上限，jar 留原址
     lao = sync_hosted(LAO_UPSTREAM, LAO_OUT, "lao")
     if any(x.get("changed") for x in (ll, bh, xm, ct, lao)):
         changed = True
