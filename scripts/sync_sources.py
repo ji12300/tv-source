@@ -20,6 +20,10 @@ BH_UPSTREAM = "https://fastly.jsdelivr.net/gh/guot55/yg@main/pg/bh.json"
 BH_OUT = os.path.join(ROOT, "sources", "baohe.json")
 XM_UPSTREAM = "https://szyyds.cn/tv/x.json"
 XM_OUT = os.path.join(ROOT, "sources", "xiaoma.json")
+CT_UPSTREAM = "https://www.cttv.vip/ys/json/ctys.json"
+CT_OUT = os.path.join(ROOT, "sources", "citong.json")
+LAO_UPSTREAM = "https://android.lushunming.qzz.io/json/index.json"
+LAO_OUT = os.path.join(ROOT, "sources", "lao.json")
 
 # jsDelivr 托管（.txt 后缀：jsDelivr 对 .jar 返回 403）
 JSD = "https://jsd.onmicrosoft.cn/gh/ji12300/tv-source@main"
@@ -27,6 +31,8 @@ HOST_JARS = {
     "fty": ("sources/jars/fty-3d161697.txt", "3d161697458ecbcd2651a749db761ba1"),
     "vox": ("sources/jars/vox-a94b59e1.txt", "a94b59e118b0c15945abe22c7a9e34bf"),
     "xm": ("sources/jars/xm-4ce29ce2.txt", "4ce29ce27eeff6a73a230dd92d98ba0c"),
+    "ct": ("sources/jars/ctyl-f74dee97.txt", "f74dee97ad9dc06b150f96081b08654b"),
+    "lao": ("sources/jars/lao-d030218b.txt", "d030218be9ddb9541ba61e05858a702e"),
 }
 
 OK_STATUS = ("ok", "multi")
@@ -301,15 +307,17 @@ def main():
     ll = sync_liuliu()
     bh = sync_hosted(BH_UPSTREAM, BH_OUT, "vox")
     xm = sync_hosted(XM_UPSTREAM, XM_OUT, "xm")
-    if ll.get("changed") or bh.get("changed") or xm.get("changed"):
+    ct = sync_hosted(CT_UPSTREAM, CT_OUT, "ct")
+    lao = sync_hosted(LAO_UPSTREAM, LAO_OUT, "lao")
+    if any(x.get("changed") for x in (ll, bh, xm, ct, lao)):
         changed = True
 
     bj = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8)))
     ok = sum(1 for x in report if x["status"] in OK_STATUS)
-    dirty = (changed or ok < len(report) or not ll.get("ok")
-             or not bh.get("ok") or not xm.get("ok"))
+    dirty = (changed or ok < len(report)
+             or any(not x.get("ok") for x in (ll, bh, xm, ct, lao)))
     out = {"updated_at": bj.strftime("%Y-%m-%d %H:%M:%S +08"), "changed": changed,
-           "liuliu": ll, "baohe": bh, "xiaoma": xm, "sources": report}
+           "liuliu": ll, "baohe": bh, "xiaoma": xm, "citong": ct, "lao": lao, "sources": report}
     with open(STATUS, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=2); f.write("\n")
 
