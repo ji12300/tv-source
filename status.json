@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25 14:53:49 +08",
+  "updated_at": "2026-12-25 21:49:14 +08",
   "changed": false,
   "liuliu": {
     "ok": true,
@@ -16,32 +16,32 @@
       "status": "ok",
       "sites": 101,
       "lives": 1,
-      "sec": 0.52,
+      "sec": 0.37,
       "jar_kb": 2928,
-      "jar_sec": 3.01,
+      "jar_sec": 3.42,
       "jar_complete": true,
       "md5": "ok",
       "jar_state": "ok"
     },
     {
       "name": "盒子迷·饭太硬",
-      "url": "https://盒子迷.top/饭太硬/",
-      "status": "http_0"
+      "url": "https://fastly.jsdelivr.net/gh/ji12300/tv-source@main/sources/hezi-fantaiying.json",
+      "status": "http_400"
     },
     {
       "name": "盒子迷·王小二",
-      "url": "https://盒子迷.top/王小二/",
-      "status": "http_0"
+      "url": "https://fastly.jsdelivr.net/gh/ji12300/tv-source@main/sources/hezi-wangxiaoer.json",
+      "status": "http_400"
     },
     {
       "name": "盒子迷·肥猫",
-      "url": "https://盒子迷.top/肥猫/",
-      "status": "http_0"
+      "url": "https://fastly.jsdelivr.net/gh/ji12300/tv-source@main/sources/hezi-feimao.json",
+      "status": "http_400"
     },
     {
       "name": "盒子迷·禁止贩卖",
-      "url": "https://盒子迷.top/禁止贩卖",
-      "status": "http_0"
+      "url": "https://fastly.jsdelivr.net/gh/ji12300/tv-source@main/sources/hezi-jinzhifanmai.json",
+      "status": "http_400"
     },
     {
       "name": "小马",
@@ -49,9 +49,9 @@
       "status": "ok",
       "sites": 62,
       "lives": 10,
-      "sec": 1.5,
+      "sec": 2.09,
       "jar_kb": 949,
-      "jar_sec": 4.37,
+      "jar_sec": 19.73,
       "jar_complete": true,
       "md5": "ok",
       "jar_state": "ok"
@@ -62,9 +62,9 @@
       "status": "ok",
       "sites": 165,
       "lives": 1,
-      "sec": 1.44,
+      "sec": 4.07,
       "jar_kb": 1634,
-      "jar_sec": 16.97,
+      "jar_sec": 23.15,
       "jar_complete": true,
       "jar_state": "ok"
     },
@@ -74,9 +74,9 @@
       "status": "ok",
       "sites": 234,
       "lives": 3,
-      "sec": 0.23,
+      "sec": 0.24,
       "jar_kb": 670,
-      "jar_sec": 0.36,
+      "jar_sec": 0.52,
       "jar_complete": true,
       "md5": "ok",
       "jar_state": "ok"
@@ -87,9 +87,9 @@
       "status": "ok",
       "sites": 77,
       "lives": 1,
-      "sec": 0.2,
+      "sec": 0.15,
       "jar_kb": 855,
-      "jar_sec": 0.41,
+      "jar_sec": 0.53,
       "jar_complete": true,
       "jar_state": "ok"
     },
@@ -99,11 +99,12 @@
       "status": "ok",
       "sites": 45,
       "lives": 4,
-      "sec": 6.04,
-      "jar_kb": 483,
-      "jar_sec": 40.0,
-      "jar_complete": false,
-      "jar_state": "partial"
+      "sec": 3.05,
+      "jar_kb": 498,
+      "jar_sec": 4.4,
+      "jar_complete": true,
+      "md5": "ok",
+      "jar_state": "ok"
     },
     {
       "name": "动漫",
@@ -111,9 +112,9 @@
       "status": "ok",
       "sites": 27,
       "lives": 0,
-      "sec": 1.71,
+      "sec": 2.33,
       "jar_kb": 678,
-      "jar_sec": 1.12,
+      "jar_sec": 1.02,
       "jar_complete": true,
       "jar_state": "ok"
     }
