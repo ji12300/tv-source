@@ -22,7 +22,7 @@ XM_UPSTREAM = "https://szyyds.cn/tv/x.json"
 XM_OUT = os.path.join(ROOT, "sources", "xiaoma.json")
 
 # jsDelivr 托管（.txt 后缀：jsDelivr 对 .jar 返回 403）
-JSD = "https://fastly.jsdelivr.net/gh/ji12300/tv-source@main"
+JSD = "https://jsd.onmicrosoft.cn/gh/ji12300/tv-source@main"
 HOST_JARS = {
     "fty": ("sources/jars/fty-3d161697.txt", "3d161697458ecbcd2651a749db761ba1"),
     "vox": ("sources/jars/vox-a94b59e1.txt", "a94b59e118b0c15945abe22c7a9e34bf"),
