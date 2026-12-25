@@ -22,7 +22,7 @@
     },
     {
       "name": "小马",
-      "url": "https://szyyds.cn/tv/x.json"
+      "url": "https://fastly.jsdelivr.net/gh/ji12300/tv-source@main/sources/xiaoma.json"
     }
   ]
 }
