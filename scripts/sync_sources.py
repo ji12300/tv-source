@@ -244,6 +244,10 @@ def main():
     if changed:
         with open(IDX, "w", encoding="utf-8") as f:
             json.dump(idx, f, ensure_ascii=False, indent=2); f.write("\n")
+        # 镜像一份 index-v2.json：jsDelivr 对 branch 文件有 12h 缓存，换新文件名可立即生效
+        V2 = os.path.join(ROOT, "index-v2.json")
+        with open(V2, "w", encoding="utf-8") as f:
+            json.dump(idx, f, ensure_ascii=False, indent=2); f.write("\n")
 
     ll = sync_liuliu()
     if ll.get("changed"):
