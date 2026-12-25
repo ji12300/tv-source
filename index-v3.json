@@ -1,0 +1,48 @@
+{
+  "urls": [
+    {
+      "name": "摸鱼",
+      "url": "https://6800.kstore.vip/fish.json"
+    },
+    {
+      "name": "盒子迷·饭太硬",
+      "url": "https://fastly.jsdelivr.net/gh/ji12300/tv-source@main/sources/hezi-fantaiying.json"
+    },
+    {
+      "name": "盒子迷·王小二",
+      "url": "https://fastly.jsdelivr.net/gh/ji12300/tv-source@main/sources/hezi-wangxiaoer.json"
+    },
+    {
+      "name": "盒子迷·肥猫",
+      "url": "https://fastly.jsdelivr.net/gh/ji12300/tv-source@main/sources/hezi-feimao.json"
+    },
+    {
+      "name": "盒子迷·禁止贩卖",
+      "url": "https://fastly.jsdelivr.net/gh/ji12300/tv-source@main/sources/hezi-jinzhifanmai.json"
+    },
+    {
+      "name": "小马",
+      "url": "https://fastly.jsdelivr.net/gh/ji12300/tv-source@main/sources/xiaoma.json"
+    },
+    {
+      "name": "刺桐娱乐",
+      "url": "https://www.cttv.vip/ys/json/ctys.json"
+    },
+    {
+      "name": "六六",
+      "url": "https://fastly.jsdelivr.net/gh/ji12300/tv-source@main/sources/liuliu-v2.json"
+    },
+    {
+      "name": "宝盒",
+      "url": "https://fastly.jsdelivr.net/gh/ji12300/tv-source@main/sources/baohe.json"
+    },
+    {
+      "name": "L佬",
+      "url": "https://android.lushunming.qzz.io/json/index.json"
+    },
+    {
+      "name": "动漫",
+      "url": "https://www.yingm.cc/dm/dm.json"
+    }
+  ]
+}
