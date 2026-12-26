@@ -7,13 +7,13 @@
 完整版（11 源）：
 
 ```
-https://jsd.onmicrosoft.cn/gh/ji12300/tv-source@main/index-v8.json
+https://jsd.onmicrosoft.cn/gh/ji12300/tv-source@main/index-v10.json
 ```
 
 备用通道（内容相同，国内略慢）：
 
 ```
-https://fastly.jsdelivr.net/gh/ji12300/tv-source@main/index-v8.json
+https://fastly.jsdelivr.net/gh/ji12300/tv-source@main/index-v10.json
 ```
 
 精简版（6 源，老盒子用）：
@@ -37,7 +37,7 @@ https://jsd.onmicrosoft.cn/gh/ji12300/tv-source@main/index-lite.json
 | 小马 | 62 | 10 | jsd 托管 | jsd 托管（0.3s） |
 | 刺桐娱乐 | 165 | 1 | jsd 托管 | 原站（1.67MB，约 5-10s） |
 | 六六 | 234 | 3 | jsd 托管 | jsd 托管（0.3s） |
-| 宝盒 | 77 | 1 | jsd 托管 | jsd 托管（0.3s） |
+| 宝盒 | 77 | 1 | jsd 托管 | jsd 托管（0.2s）；42 个 js/py/json 资源也搬 jsd |
 | L佬 | 45 | 4 | jsd 托管 | jsd 托管（0.3s） |
 | 动漫 | 27 | 0 | 原站 | 原站（0.4s） |
 
