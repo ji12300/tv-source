@@ -17,7 +17,7 @@ STATUS = os.path.join(ROOT, "status.json")
 LL_UPSTREAM = "https://raw.liucn.cc/box/m.json"
 LL_OUT = os.path.join(ROOT, "sources", "liuliu-v3.json")
 BH_UPSTREAM = "https://fastly.jsdelivr.net/gh/guot55/yg@main/pg/bh.json"
-BH_OUT = os.path.join(ROOT, "sources", "baohe-v2.json")
+BH_OUT = os.path.join(ROOT, "sources", "baohe-v3.json")
 # 宝盒站点大量引用 bitbucket 上的 js/py/json/jar（国内电视几乎拉不动），统一改走 jsd 托管副本
 BH_ASSETS_UP = "https://bitbucket.org/guot55/ygbh/raw/main/pro/"
 BH_ASSETS_URL = f"https://jsd.onmicrosoft.cn/gh/ji12300/tv-source@main/sources/baohe_assets/pro/"
@@ -212,6 +212,8 @@ def sync_hosted(upstream, out_path, jar_key, assets=None):
             if isinstance(s, dict) and isinstance(s.get("jar"), str) and "indevs.in/" in s["jar"]:
                 s.pop("jar")  # vip.bhh.indevs.in 已不可达，去掉站点级 jar 走主 jar 的 csp_Douban
         txt = json.dumps(d, ensure_ascii=False, indent=1).replace(old_p, new_p)
+        # jsDelivr 对 .jar 返回 403，站点级 jar 用改名的 .txt 托管
+        txt = txt.replace("baohe_assets/pro/jar/xbpq.jar", "baohe_assets/pro/jar/xbpq.txt")
     else:
         txt = json.dumps(d, ensure_ascii=False, indent=1)
     old = open(out_path, encoding="utf-8").read() if os.path.exists(out_path) else ""
