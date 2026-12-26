@@ -17,7 +17,10 @@ STATUS = os.path.join(ROOT, "status.json")
 LL_UPSTREAM = "https://raw.liucn.cc/box/m.json"
 LL_OUT = os.path.join(ROOT, "sources", "liuliu-v3.json")
 BH_UPSTREAM = "https://fastly.jsdelivr.net/gh/guot55/yg@main/pg/bh.json"
-BH_OUT = os.path.join(ROOT, "sources", "baohe.json")
+BH_OUT = os.path.join(ROOT, "sources", "baohe-v2.json")
+# 宝盒站点大量引用 bitbucket 上的 js/py/json/jar（国内电视几乎拉不动），统一改走 jsd 托管副本
+BH_ASSETS_UP = "https://bitbucket.org/guot55/ygbh/raw/main/pro/"
+BH_ASSETS_URL = f"https://jsd.onmicrosoft.cn/gh/ji12300/tv-source@main/sources/baohe_assets/pro/"
 XM_UPSTREAM = "https://szyyds.cn/tv/x.json"
 XM_OUT = os.path.join(ROOT, "sources", "xiaoma.json")
 CT_UPSTREAM = "https://www.cttv.vip/ys/json/ctys.json"
@@ -192,8 +195,9 @@ def sync_liuliu():
             "absolutized": n, "changed": changed, "hosted": hosted, "note": ""}
 
 
-def sync_hosted(upstream, out_path, jar_key):
-    """宝盒 / 小马：抓上游配置 -> 把 spider 换成 jsDelivr 托管 jar -> 写托管快照"""
+def sync_hosted(upstream, out_path, jar_key, assets=None):
+    """宝盒 / 小马：抓上游配置 -> 把 spider 换成 jsd 托管 jar -> 写托管快照
+    assets=(旧前缀, 新前缀)：把配置文本里的外链前缀改写成 jsd 托管副本，并剔除死掉的站点级 jar"""
     code, raw, eff, sec = curl_body(upstream, 30, 3)
     if code != 200 or not raw:
         return {"ok": False, "note": f"上游不可达 http={code}"}
@@ -202,7 +206,14 @@ def sync_hosted(upstream, out_path, jar_key):
     except Exception as e:
         return {"ok": False, "note": f"上游解析失败 {str(e)[:40]}"}
     d["spider"], hosted = host_spider(d.get("spider"), jar_key)
-    txt = json.dumps(d, ensure_ascii=False, indent=1)
+    if assets:
+        old_p, new_p = assets
+        for s in d.get("sites") or []:
+            if isinstance(s, dict) and isinstance(s.get("jar"), str) and "indevs.in/" in s["jar"]:
+                s.pop("jar")  # vip.bhh.indevs.in 已不可达，去掉站点级 jar 走主 jar 的 csp_Douban
+        txt = json.dumps(d, ensure_ascii=False, indent=1).replace(old_p, new_p)
+    else:
+        txt = json.dumps(d, ensure_ascii=False, indent=1)
     old = open(out_path, encoding="utf-8").read() if os.path.exists(out_path) else ""
     changed = txt != old
     if changed:
@@ -306,7 +317,7 @@ def main():
                 json.dump(idx, f, ensure_ascii=False, indent=2); f.write("\n")
 
     ll = sync_liuliu()
-    bh = sync_hosted(BH_UPSTREAM, BH_OUT, "vox")
+    bh = sync_hosted(BH_UPSTREAM, BH_OUT, "vox", assets=(BH_ASSETS_UP, BH_ASSETS_URL))
     xm = sync_hosted(XM_UPSTREAM, XM_OUT, "xm")
     ct = sync_hosted(CT_UPSTREAM, CT_OUT, None)  # 1.67MB > jsd.onmicrosoft.cn 的 1MB 上限，jar 留原址
     lao = sync_hosted(LAO_UPSTREAM, LAO_OUT, "lao")
