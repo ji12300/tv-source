@@ -7,13 +7,13 @@
 完整版（11 源）：
 
 ```
-https://jsd.onmicrosoft.cn/gh/ji12300/tv-source@main/index-v10.json
+https://jsd.onmicrosoft.cn/gh/ji12300/tv-source@main/index-v11.json
 ```
 
 备用通道（内容相同，国内略慢）：
 
 ```
-https://fastly.jsdelivr.net/gh/ji12300/tv-source@main/index-v10.json
+https://fastly.jsdelivr.net/gh/ji12300/tv-source@main/index-v11.json
 ```
 
 精简版（6 源，老盒子用）：
